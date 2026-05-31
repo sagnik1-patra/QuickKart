@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-gray-50 text-gray-900 transition-colors duration-200 antialiased;
+  }
+  
+  body.dark {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+  
+  .dark .glass {
+    @apply bg-slate-900/70 backdrop-blur-md border border-slate-800/40;
+  }
+  
+  .neon-border {
+    @apply border-brand/30 shadow-[0_0_15px_rgba(22,163,74,0.1)];
+  }
+  
+  .dark .neon-border {
+    @apply border-brand-glow/20 shadow-[0_0_15px_rgba(74,222,128,0.08)];
+  }
+  
+  .scroll-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scroll-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Beautiful custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Dynamic input styles */
+.form-input {
+  @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200 text-sm;
+}
+
+.dark .form-input {
+  @apply bg-slate-900 border-slate-850 text-white focus:ring-brand-glow;
+}
+
+/* Card classes */
+.card-premium {
+  @apply bg-white rounded-2xl border border-gray-100 p-5 shadow-sm hover:shadow-md transition-all duration-300;
+}
+
+.dark .card-premium {
+  @apply bg-slate-900 rounded-2xl border border-slate-850 p-5 shadow-sm hover:shadow-md transition-all duration-300;
+}
